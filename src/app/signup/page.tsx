@@ -13,8 +13,7 @@ import { z } from 'zod';
 
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Name is required.' }),
-  email: z.string().email({ message: 'Please enter a valid email.' }),
-  password: z.string().min(8, { message: 'Password must be at least 8 characters.' }),
+  college: z.string().min(1, { message: 'College name is required.' }),
 });
 
 export default function SignupPage() {
@@ -24,15 +23,15 @@ export default function SignupPage() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      email: '',
-      password: '',
+      college: '',
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     // This is a mock signup.
     // In a real app, you'd create a new user in your database.
-    login({ name: values.name, email: values.email, avatarUrl: `https://i.pravatar.cc/150?u=${values.email}` });
+    const email = `${values.name.replace(/\s+/g, '.').toLowerCase()}@${values.college.split(' ')[0].toLowerCase()}.edu`;
+    login({ name: values.name, email: email, avatarUrl: `https://i.pravatar.cc/150?u=${email}` });
     router.push('/');
   }
 
@@ -40,8 +39,8 @@ export default function SignupPage() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <CardTitle>Create an account</CardTitle>
-          <CardDescription>Join the CampusConnect community today!</CardDescription>
+          <CardTitle>Join CampusConnect</CardTitle>
+          <CardDescription>Enter your name and college to join!</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -61,32 +60,19 @@ export default function SignupPage() {
               />
               <FormField
                 control={form.control}
-                name="email"
+                name="college"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>College Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="student@university.edu" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input type="password" placeholder="********" {...field} />
+                      <Input placeholder="State University" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <Button type="submit" className="w-full">
-                Create Account
+                Join Community
               </Button>
             </form>
           </Form>
