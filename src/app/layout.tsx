@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'AI Toolkit',
+  title: 'WriteRight',
   description: 'A suite of AI-powered tools for text manipulation.',
 };
 
