@@ -11,6 +11,7 @@ export interface Post {
   content: string;
   tags: string[];
   likes: number;
+  dislikes: number;
   comments: number;
 }
 
@@ -26,6 +27,7 @@ export const initialPosts: Post[] = [
     content: 'Just discovered some amazing patterns for using useEffect and useReducer together. It really simplifies state management in complex components. Happy to share some code snippets if anyone is interested!',
     tags: ['React', 'JavaScript', 'WebDev'],
     likes: 42,
+    dislikes: 2,
     comments: 8,
   },
   {
@@ -39,6 +41,7 @@ export const initialPosts: Post[] = [
     content: "For anyone struggling with asynchronous programming in Python, I've found that breaking down the concepts of coroutines and event loops is key. The `asyncio` library is powerful once you get the hang of it.",
     tags: ['Python', 'Async', 'Backend'],
     likes: 78,
+    dislikes: 5,
     comments: 15,
   },
   {
@@ -52,6 +55,7 @@ export const initialPosts: Post[] = [
     content: 'What are your must-have VS Code extensions? Mine are Prettier, ESLint, and GitLens. They have completely changed my workflow and saved me countless hours. Would love to hear your recommendations!',
     tags: ['VSCode', 'Tooling', 'Productivity'],
     likes: 112,
+    dislikes: 1,
     comments: 23,
   },
 ];
