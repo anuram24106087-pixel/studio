@@ -30,8 +30,8 @@ export default function SignupPage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     // This is a mock signup.
     // In a real app, you'd create a new user in your database.
-    const email = `${values.name.replace(/\s+/g, '.').toLowerCase()}@${values.college.split(' ')[0].toLowerCase()}.edu`;
-    login({ name: values.name, email: email, avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fDE?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D` });
+    const phone = '+1' + Math.random().toString().slice(2,12);
+    login({ name: values.name, phone: phone, avatarUrl: `https://images.unsplash.com/photo-1535713875002-d1d0cf377fDE?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D` });
     router.push('/');
   }
 
