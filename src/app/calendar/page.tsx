@@ -26,6 +26,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { AuthStatus } from '@/components/auth-status';
 import Link from 'next/link';
 import { Home } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 
 const createEventSchema = z.object({
@@ -68,14 +69,23 @@ export default function CalendarPage() {
     setIsDialogOpen(false);
   };
 
-  const DayWithEvents = ({ date }: { date: Date }) => {
+  const DayWithEvents = ({ date, ...props }: { date: Date } & React.HTMLAttributes<HTMLDivElement>) => {
     const hasEvents = events.some(
       (event) => format(event.date, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
     );
+    const isSelected = props['aria-selected'];
+
     return (
-      <div className="relative">
+      <div
+        {...props}
+        className={cn(
+          "relative h-full w-full",
+          hasEvents && !isSelected && 'bg-accent/50',
+          props.className
+        )}
+      >
         {format(date, 'd')}
-        {hasEvents && <div className="absolute bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-primary" />}
+        {hasEvents && <div className="absolute bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-primary" />}
       </div>
     );
   };
@@ -107,7 +117,7 @@ export default function CalendarPage() {
               onSelect={setDate}
               className="rounded-md"
               components={{
-                Day: ({ date }) => <DayWithEvents date={date} />,
+                Day: (props) => <DayWithEvents {...props} />,
               }}
             />
           </CardContent>
