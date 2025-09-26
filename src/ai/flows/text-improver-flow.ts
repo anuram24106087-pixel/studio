@@ -28,7 +28,7 @@ const improveTextPrompt = ai.definePrompt({
   name: 'improveTextPrompt',
   input: {schema: ImproveTextInputSchema},
   output: {schema: ImproveTextOutputSchema},
-  prompt: `Correct the grammar and improve the following text:\n\n{{{text}}}`, // Added handlebars syntax here
+  prompt: `Correct the grammar and improve the following text:\n\n{{{text}}}`,
 });
 
 const improveTextFlow = ai.defineFlow(
