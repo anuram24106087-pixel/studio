@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'WriteRight',
-  description: 'A suite of AI-powered tools for text manipulation.',
+  title: 'BusTrack Pro',
+  description: 'Real-time bus tracking system.',
 };
 
 export default function RootLayout({
