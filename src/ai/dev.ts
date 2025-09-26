@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/tone-changer-flow.ts';
+import '@/ai/flows/text-summarization-flow.ts';
+import '@/ai/flows/text-improver-flow.ts';
