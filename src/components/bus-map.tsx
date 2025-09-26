@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Bus, Clock } from 'lucide-react';
+import { Bus, Clock, MapPin } from 'lucide-react';
 import { initialBuses, Bus as BusType, updateBusLocations } from '@/lib/bus-data';
 
 export function BusMap() {
@@ -14,7 +14,7 @@ export function BusMap() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setBuses(updateBusLocations);
+      setBuses(updateBusLocations());
       setTime(new Date());
     }, 2000); // Update every 2 seconds
 
@@ -48,8 +48,9 @@ export function BusMap() {
                     <div className={`relative flex items-center justify-center`}>
                        <Bus className={`h-6 w-6 text-primary transition-transform duration-300 ${selectedBus?.id === bus.id ? 'scale-125' : 'scale-100'}`} />
                        {selectedBus?.id === bus.id && (
-                         <div className="absolute -top-8 w-max px-2 py-1 text-xs text-white bg-primary rounded-md">
-                           {bus.route}
+                         <div className="absolute -top-12 w-max px-2 py-1 text-xs text-white bg-primary rounded-md text-center">
+                           <div>{bus.route}</div>
+                           <div className='font-light'>{bus.locationName}</div>
                          </div>
                        )}
                     </div>
@@ -72,39 +73,47 @@ export function BusMap() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Route</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {buses.map((bus) => (
-                  <TableRow
-                    key={bus.id}
-                    onClick={() => handleBusSelect(bus)}
-                    className={`cursor-pointer ${selectedBus?.id === bus.id ? 'bg-accent' : ''}`}
-                  >
-                    <TableCell className="font-medium">{bus.route}</TableCell>
-                    <TableCell>
-                      <Badge
-                        variant={
-                          bus.status === 'On Time'
-                            ? 'default'
-                            : bus.status === 'Delayed'
-                            ? 'destructive'
-                            : 'secondary'
-                        }
-                        className="bg-green-500 hover:bg-green-600 text-white"
-                      >
-                        {bus.status}
-                      </Badge>
-                    </TableCell>
+            <div className="h-[450px] overflow-y-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Route</TableHead>
+                    <TableHead>Location</TableHead>
+                    <TableHead>Status</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {buses.map((bus) => (
+                    <TableRow
+                      key={bus.id}
+                      onClick={() => handleBusSelect(bus)}
+                      className={`cursor-pointer ${selectedBus?.id === bus.id ? 'bg-accent' : ''}`}
+                    >
+                      <TableCell className="font-medium">{bus.route}</TableCell>
+                      <TableCell>{bus.locationName}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant={
+                            bus.status === 'On Time'
+                              ? 'default'
+                              : bus.status === 'Delayed'
+                              ? 'destructive'
+                              : 'secondary'
+                          }
+                          className={`${
+                            bus.status === 'On Time' ? 'bg-green-500 hover:bg-green-600'
+                            : bus.status === 'Delayed' ? 'bg-red-500 hover:bg-red-600'
+                            : 'bg-yellow-500 hover:bg-yellow-600'
+                          } text-white`}
+                        >
+                          {bus.status}
+                        </Badge>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           </CardContent>
         </Card>
       </div>
