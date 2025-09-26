@@ -8,32 +8,137 @@ import { Heart, MessageCircle, Share2, PlusCircle } from 'lucide-react';
 import { initialPosts, Post as PostType } from '@/lib/community-data';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useForm, SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
+
+const createPostSchema = z.object({
+  title: z.string().min(1, { message: 'Title is required' }),
+  content: z.string().min(1, { message: 'Content is required' }),
+  tags: z.string().optional(),
+});
+
+type CreatePostFormValues = z.infer<typeof createPostSchema>;
 
 export function CommunityFeed() {
-  const [posts] = useState<PostType[]>(initialPosts);
+  const [posts, setPosts] = useState<PostType[]>(initialPosts);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const form = useForm<CreatePostFormValues>({
+    resolver: zodResolver(createPostSchema),
+    defaultValues: {
+      title: '',
+      content: '',
+      tags: '',
+    },
+  });
+
+  const onSubmit: SubmitHandler<CreatePostFormValues> = (data) => {
+    const newPost: PostType = {
+      id: posts.length + 1,
+      author: {
+        name: 'You',
+        avatarUrl: 'https://github.com/shadcn.png',
+      },
+      timeAgo: 'Just now',
+      title: data.title,
+      content: data.content,
+      tags: data.tags ? data.tags.split(',').map(tag => tag.trim()) : [],
+      likes: 0,
+      comments: 0,
+    };
+    setPosts([newPost, ...posts]);
+    form.reset();
+    setIsDialogOpen(false);
+  };
 
   return (
     <div className="space-y-6">
-       <Card className="shadow-lg">
-        <CardHeader>
-          <div className="flex items-center gap-4">
-            <Avatar>
-              <AvatarImage src="https://github.com/shadcn.png" alt="You" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-              <input 
-                placeholder="What's on your mind? Share your knowledge..."
-                className="w-full bg-muted/50 rounded-full px-4 py-2 border border-transparent focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogTrigger asChild>
+          <Card className="shadow-lg cursor-pointer hover:bg-muted/50 transition-colors">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <Avatar>
+                  <AvatarImage src="https://github.com/shadcn.png" alt="You" />
+                  <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+                <div className="flex-1 text-muted-foreground">
+                  What's on your mind? Share your knowledge...
+                </div>
+                <Button>
+                  <PlusCircle className="mr-2 h-4 w-4" />
+                  Create Post
+                </Button>
+              </div>
+            </CardHeader>
+          </Card>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-[625px]">
+          <DialogHeader>
+            <DialogTitle>Create a new post</DialogTitle>
+          </DialogHeader>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Title</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. Tips for mastering React Hooks" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
-            </div>
-            <Button>
-              <PlusCircle className="mr-2 h-4 w-4" />
-              Create Post
-            </Button>
-          </div>
-        </CardHeader>
-      </Card>
+              <FormField
+                control={form.control}
+                name="content"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Content</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Share your thoughts with the community..."
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="tags"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tags (comma-separated)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. React, JavaScript, WebDev" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <DialogFooter>
+                <DialogClose asChild>
+                  <Button type="button" variant="secondary">
+                    Cancel
+                  </Button>
+                </DialogClose>
+                <Button type="submit">Post</Button>
+              </DialogFooter>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
 
       {posts.map((post) => (
         <Card key={post.id} className="w-full shadow-lg">
