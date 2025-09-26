@@ -26,8 +26,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { AuthStatus } from '@/components/auth-status';
 import Link from 'next/link';
 import { Home } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { DayProps } from 'react-day-picker';
 
 const createEventSchema = z.object({
   title: z.string().min(1, { message: 'Title is required' }),
@@ -76,7 +74,11 @@ export default function CalendarPage() {
     }
   };
 
-  const eventDays = events.map(e => e.date);
+  const initialEventDays = initialEvents.map(e => e.date);
+  const userAddedEventDays = events
+    .filter(e => !initialEvents.some(ie => ie.id === e.id))
+    .map(e => e.date);
+
 
   return (
     <div className="flex min-h-screen flex-col items-center p-4 sm:p-8 md:p-12 bg-muted/40">
@@ -105,10 +107,12 @@ export default function CalendarPage() {
               onSelect={handleDateSelect}
               className="rounded-md"
               modifiers={{
-                events: eventDays
+                initialEvents: initialEventDays,
+                userAddedEvents: userAddedEventDays,
               }}
               modifiersClassNames={{
-                events: "bg-accent/50 rounded-md font-bold"
+                initialEvents: "bg-accent/50 rounded-md",
+                userAddedEvents: "bg-primary/50 rounded-md font-bold text-primary-foreground",
               }}
             />
           </CardContent>
