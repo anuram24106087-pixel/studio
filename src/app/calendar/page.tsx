@@ -68,6 +68,13 @@ export default function CalendarPage() {
     form.reset();
     setIsDialogOpen(false);
   };
+  
+  const handleDateSelect = (selectedDate: Date | undefined) => {
+    setDate(selectedDate);
+    if (selectedDate && user) {
+      setIsDialogOpen(true);
+    }
+  };
 
   const DayWithEvents = ({ date, ...props }: { date: Date } & React.HTMLAttributes<HTMLDivElement>) => {
     const hasEvents = events.some(
@@ -114,7 +121,7 @@ export default function CalendarPage() {
             <Calendar
               mode="single"
               selected={date}
-              onSelect={setDate}
+              onSelect={handleDateSelect}
               className="rounded-md"
               components={{
                 Day: (props) => <DayWithEvents {...props} />,
