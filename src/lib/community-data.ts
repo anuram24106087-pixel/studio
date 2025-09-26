@@ -20,7 +20,7 @@ export const initialPosts: Post[] = [
     id: 1,
     author: {
       name: 'Alice Johnson',
-      avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026024d',
+      avatarUrl: 'https://images.unsplash.com/photo-1502378735452-bc7d86632805?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     },
     timeAgo: '2 hours ago',
     title: 'Tips for mastering React Hooks',
@@ -34,7 +34,7 @@ export const initialPosts: Post[] = [
     id: 2,
     author: {
       name: 'Bob Williams',
-      avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026704d',
+      avatarUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     },
     timeAgo: '5 hours ago',
     title: 'Understanding Async/Await in Python',
@@ -48,7 +48,7 @@ export const initialPosts: Post[] = [
     id: 3,
     author: {
       name: 'Charlie Brown',
-      avatarUrl: 'https://i.pravatar.cc/150?u=a04258a2462d826712d',
+      avatarUrl: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     },
     timeAgo: '1 day ago',
     title: 'Favorite VS Code Extensions for Productivity',
