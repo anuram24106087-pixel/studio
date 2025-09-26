@@ -27,6 +27,7 @@ import { AuthStatus } from '@/components/auth-status';
 import Link from 'next/link';
 import { Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { DayPicker, DayProps } from 'react-day-picker';
 
 
 const createEventSchema = z.object({
@@ -76,26 +77,28 @@ export default function CalendarPage() {
     }
   };
 
-  const DayWithEvents = ({ date, ...props }: { date: Date } & React.HTMLAttributes<HTMLDivElement>) => {
+  function Day(props: DayProps) {
+    const { date, displayMonth } = props;
+    if (displayMonth !== date.getMonth()) {
+      return <div />;
+    }
     const hasEvents = events.some(
       (event) => format(event.date, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
     );
-    const isSelected = props['aria-selected'];
-
     return (
       <div
-        {...props}
         className={cn(
-          "relative h-full w-full",
-          hasEvents && !isSelected && 'bg-accent/50',
-          props.className
+          "relative h-9 w-9 p-0 font-normal",
+          hasEvents && "bg-accent/50 rounded-md"
         )}
       >
-        {format(date, 'd')}
-        {hasEvents && <div className="absolute bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-primary" />}
+        <time dateTime={format(date, 'yyyy-MM-dd')}>{format(date, 'd')}</time>
+        {hasEvents && (
+          <div className="absolute bottom-1 left-1/2 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-primary" />
+        )}
       </div>
     );
-  };
+  }
 
   return (
     <div className="flex min-h-screen flex-col items-center p-4 sm:p-8 md:p-12 bg-muted/40">
@@ -124,7 +127,7 @@ export default function CalendarPage() {
               onSelect={handleDateSelect}
               className="rounded-md"
               components={{
-                Day: (props) => <DayWithEvents {...props} />,
+                Day,
               }}
             />
           </CardContent>
